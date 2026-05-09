@@ -1,0 +1,369 @@
+PROJECT DOCUMENT – GAME MANAGEMENT PLATFORM 
+
+Shape 
+
+1. Project Overview 
+
+This project is a digital platform for event organizers that allows them to: 
+
+Select and purchase interactive games 
+
+Configure how each game works 
+
+Control how participants enter the game 
+
+Generate a ready-to-use game link 
+
+👉 In simple words: 
+“We are converting games into configurable event products.” 
+
+Shape 
+
+2. Core Concept (Non-Technical Explanation) 
+
+Instead of building games every time manually: 
+
+Selects games like products 
+
+Organizer logs in (A unique login ID is created based on the company name, or the individual’s name if a company name is not available. This allows the same company to use a single dashboard in the future to access and purchase games for multiple events, ensuring all activities are managed under one login.) 
+
+Create form and shares a registration form link 
+
+Configures game setup required detail 
+
+Game runs automatically on web 
+
+👉 No technical setup needed for the organizer 
+
+Shape 
+
+3. User Flow (Step-by-Step Journey) 
+
+Step 1: Game Selection 
+
+User visits website 
+
+Views list of available games 
+
+Selects single or multiple games 
+
+Each game Launch and End date 
+
+Payment structure will on the base of Platform charge for 1 Year and each game number of days required. Either organiser can split the numer of days into multiple event the same game or use in ine single event. 
+
+Launch and End Date total number of days live so accordingly game will start and finish as per selected date. 
+
+Shape 
+
+Step 2: Cart & Checkout 
+
+Selected games added to cart 
+
+User proceeds to payment 
+
+Condition: 
+
+If user is not logged in → Signup/Login required 
+
+From Admin section create login credential for user  
+
+Shape 
+
+Step 3: Payment 
+
+User completes payment 
+
+On success: 
+
+Games are assigned to user account 
+
+Offline payment request come to as enquire to info@turquoisetechnologies.com with customer detail contact person name*, company name, contact number*, Mobile number*, Selected list of game with total amount 
+
+Shape 
+
+Step 4: Dashboard Access 
+
+User lands on dashboard 
+
+Sees purchased games list 
+
+Create form and shares a registration form link of each game separate or one form for all selected game 
+
+Configures game setup required detail 
+
+Game Schedule (Start & End Date): The game runs based on the selected start and end dates, with the total duration calculated automatically. Users can define these dates, and the system will assign credits accordingly based on the number of active days. In case of a postponed event, the entire setup—including dates—can be updated. However, once the event has started, users cannot modify the start or end dates, as the system recognizes it as live. For any changes during an active event, please contact info@turquoisetechnologies.com or +968 79566410. Super Admin retains full control to make any necessary adjustments.  
+
+Create game published web link (screen locked option) 
+
+Shape 
+
+Step 5: Game Setup (Main Feature) 
+
+User configures each game individually. Each step of configuration saved automatically and every step of configuration show example UI of the requirement with detail  
+
+Shape 
+
+4. Game Entry Options (How Players Join) 
+
+4.1 QR Code Entry 
+
+Option A: Using eventegration registration system of their event registration 
+
+User enters Event ID 
+
+System validates it 
+
+Fetches event details 
+
+Users can access the game by scanning the Registration Confirmation QR code issued by Eventegration. 
+Alternatively, they can enter their unique registration number directly on the game screen to start playing. 
+
+👉 Used when organizer is using eventegration 
+
+ 
+
+Option B: Not Using eventegration  
+
+User create registration form and published link 
+
+Setup game feature 
+
+Published game web url 
+
+Users can access the game using their registration confirmation number or by scanning the QR code generated after submitting the form. If a QR scanner is connected, they can simply scan the code directly on the game screen for instant access. 
+
+👉 Used when organizer is using your ecosystem 
+
+Shape 
+
+Option C: External API Integration 
+
+User provides: 
+
+API URL 
+
+Secret key 
+
+Must define expected response: 
+
+Example: 
+
+{ 
+
+  "status": 200, 
+
+  "name": "", 
+
+  "profile_pic": "" 
+
+} 
+
+👉 If API response does not match → rejected 
+
+ 
+
+4.2 Form Entry 
+
+Organizer creates custom form: 
+
+Name 
+
+Email 
+
+Mobile 
+
+Other fields 
+
+👉 Simple and flexible 
+
+ 
+
+4.3 Direct Play (No Input) 
+
+No data collection 
+
+Game starts immediately 
+
+👉 Fastest option 
+
+ 
+
+5. Game Configuration System 
+
+Each game has different configurable settings. 
+
+Examples: 
+
+Number of players (1 or 2 players) 
+
+Game difficulty 
+
+Time limit 
+
+Grid size 
+
+Leaderboard enable/disable 
+
+👉 Settings vary per game 
+
+ 
+
+6. Game Link Generation (Key Feature) 
+
+After setup: 
+
+System generates a unique game link (screen locked option) 
+
+What happens internally: 
+
+Settings are saved 
+
+Converted into secure format 
+
+Attached to URL 
+
+👉 Example: 
+
+game.com/play?data=secure_token 
+
+ 
+
+7. Game Execution Flow (Player Side) 
+
+When user opens game link: 
+
+Game reads configuration 
+
+Applies settings 
+
+Starts game automatically 
+
+👉 No manual setup required 
+
+ 
+
+8. System Structure (Simple Explanation) 
+
+Website (Frontend) 
+
+Game listing 
+
+Cart & checkout 
+
+Dashboard 
+
+Game setup screens 
+
+Game name 1 (User can name the game like “Game name 1” 2025 for Event1, “Game name 1” 2025 for Event 2. After the game name user can name the game for their reference) 
+
+Game name 2 (User can name the game like “Game name 2” 2024 for Event1, “Game name 2” 2025 for Event 2. After the game name user can name the game for their reference) 
+
+– 
+
+- 
+
+ 
+
+Server (Backend) 
+
+Handles login/signup 
+
+Processes payments 
+
+Stores game configurations 
+
+Validates event IDs & APIs 
+
+Generates game links 
+
+ 
+
+Database 
+
+Stores: 
+
+Users 
+
+Purchased games 
+
+Game settings 
+
+API details 
+
+ 
+
+Game Layer 
+
+Games run separately 
+
+Read configuration from URL 
+
+ 
+
+9. Security & Validation 
+
+Game settings are encrypted 
+
+API responses are verified 
+
+Event IDs are validated 
+
+Prevents misuse or tampering 
+
+ 
+
+10. Important Scenarios 
+
+Invalid Event ID → user cannot proceed 
+
+External API failure → setup rejected 
+
+Payment success → user can configure anytime 
+
+Wrong settings → game fallback or error 
+
+ 
+
+11. Future Scope 
+
+Subscription plans 
+
+Analytics dashboard 
+
+Multi-event support 
+
+Global leaderboard 
+
+Game marketplace expansion 
+
+Shape 
+
+12. Business Value 
+
+This platform helps: 
+
+Event organizers run games easily 
+
+Reduce setup time 
+
+Scale across multiple events 
+
+Offer interactive experiences 
+
+Shape 
+
+13. Final Summary 
+
+👉 This system enables: 
+
+Purchase of games 
+
+Custom configuration 
+
+Flexible user entry 
+
+Secure game execution 
+
+Easy sharing via link 
+
+ 
